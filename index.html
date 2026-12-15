@@ -191,6 +191,22 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 .cert a.verify { margin-top: 8px; font-weight: 600; font-size: .9rem; color: var(--accent); }
 .cert a.verify:hover { text-decoration: underline; }
 
+/* LinkedIn skill assessments */
+.assess-intro { color: var(--muted); margin: -10px 0 20px; }
+.assess-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.assess {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.assess .tick {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: .95rem;
+  color: var(--accent-text); background: var(--accent);
+}
+.assess h3 { margin: 0; font-size: .98rem; }
+.assess span.meta { display: block; color: var(--muted); font-size: .8rem; }
+
 </style>
 </head>
 <body>
@@ -255,6 +271,17 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
         <span class="meta">Claude Academy &middot; Anthropic &middot; Oct 2026</span>
         <a class="verify" href="https://academy.claude.com/verify/d3043076e5e4d1a511f66c5aeee6a6b8" target="_blank" rel="noopener">Verify credential &rarr;</a>
       </article>
+    </div>
+  </section>
+
+  <section id="assessments">
+    <h2>LinkedIn skill assessments</h2>
+    <p class="assess-intro">Passed LinkedIn Skill Assessments in these areas.</p>
+    <div class="assess-grid">
+      <article class="assess"><span class="tick" aria-hidden="true">&#10003;</span><div><h3>WordPress</h3><span class="meta">Passed assessment</span></div></article>
+      <article class="assess"><span class="tick" aria-hidden="true">&#10003;</span><div><h3>Search Engine Optimization (SEO)</h3><span class="meta">Passed assessment</span></div></article>
+      <article class="assess"><span class="tick" aria-hidden="true">&#10003;</span><div><h3>Amazon Web Services (AWS)</h3><span class="meta">Passed assessment</span></div></article>
+      <article class="assess"><span class="tick" aria-hidden="true">&#10003;</span><div><h3>Google Analytics</h3><span class="meta">Passed assessment</span></div></article>
     </div>
   </section>
 
