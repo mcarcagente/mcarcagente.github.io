@@ -1,41 +1,357 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mike P. Carcagente | WordPress Support Engineer</title>
+<meta name="claude:search" content="One-page personal portfolio for a WordPress Support Engineer. Shows three Claude Academy certifications with verify links, a full work experience timeline, support tools and education. Clean card layout that follows light or dark mode. Also known as a resume site.">
+<meta name="description" content="Mike P. Carcagente is a WordPress Support Engineer and former web developer, with Claude Academy certifications from Anthropic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #1a1f2b;
+  --muted: #5b6475;
+  --border: #e3e7ef;
+  --accent: #4f46e5;
+  --accent-2: #06b6d4;
+  --accent-text: #ffffff;
+  --shadow: 0 8px 30px rgba(20, 30, 60, 0.06);
+  color-scheme: light;
+}
 
-<title>From: Mike P. Carcagente</title>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0f17;
+    --surface: #141926;
+    --text: #eef1f8;
+    --muted: #9aa3b8;
+    --border: #232a3d;
+    --accent: #818cf8;
+    --accent-2: #22d3ee;
+    --accent-text: #0c0f17;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
 
-<link rel="stylesheet" type="text/css" href="style.css">
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
 
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css?family=Raleway:100,600" rel="stylesheet" type="text/css">
+a { color: inherit; text-decoration: none; }
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(18px, 5vw, 56px);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav nav { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+.nav nav a { color: var(--muted); transition: color .2s; }
+.nav nav a:hover { color: var(--text); }
+.nav .pill {
+  color: var(--accent-text);
+  background: var(--accent);
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+.nav .pill:hover { color: var(--accent-text); opacity: .9; }
+
+/* Layout */
+main { max-width: 1020px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 32px); }
+section { padding: 56px 0 8px; }
+h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 22px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+
+/* Hero */
+.hero { padding: clamp(56px, 12vh, 110px) 0 24px; text-align: center; }
+.avatar {
+  width: 96px; height: 96px; margin: 0 auto 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-weight: 800; font-size: 1.9rem; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: var(--shadow);
+}
+.eyebrow { color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+h1 {
+  font-size: clamp(2rem, 5.4vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  max-width: 18ch;
+  margin: 0 auto 18px;
+}
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 56ch; margin: 0 auto 28px; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-weight: 600; font-size: 0.92rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.card p:last-child { margin-bottom: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid .card p { color: var(--muted); font-size: 0.94rem; }
+
+.about p { color: var(--muted); max-width: 70ch; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.stats strong { display: block; font-size: 1.25rem; letter-spacing: -0.02em; }
+.stats span { color: var(--muted); font-size: 0.85rem; }
+
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 22px 0 0; }
+.tags li {
+  padding: 6px 14px; font-size: 0.85rem; font-weight: 500;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+}
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--border); }
+.timeline li { position: relative; padding: 0 0 28px 22px; }
+.timeline li::before {
+  content: ''; position: absolute; left: -30px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 3px solid var(--bg);
+}
+.timeline .date { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.timeline h3 { margin-top: 4px; }
+.timeline h3 em { display: block; font-style: normal; font-weight: 500; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+.timeline p { color: var(--muted); font-size: 0.94rem; max-width: 70ch; }
+
+/* Contact */
+.contact { text-align: center; padding-bottom: 40px; }
+.contact p { color: var(--muted); margin-bottom: 22px; }
+
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 28px 18px 40px; border-top: 1px solid var(--border); margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .nav nav a:not(.pill) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+/* Certifications */
+.certs-intro { color: var(--muted); margin: -10px 0 20px; max-width: 60ch; }
+.cert-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cert {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  padding: 22px; border-radius: 16px; background: var(--surface);
+  border: 1px solid var(--accent); box-shadow: var(--shadow);
+  background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+}
+.cert .badge {
+  align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent-text); background: var(--accent); padding: 3px 10px; border-radius: 999px;
+}
+.cert h3 { margin: 6px 0 0; }
+.cert .meta { color: var(--muted); font-size: .88rem; }
+.cert a.verify { margin-top: 8px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.cert a.verify:hover { text-decoration: underline; }
+
+</style>
 </head>
-
 <body>
 
+<header class="nav">
+  <a class="brand" href="#top">MC<span>.</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="pill">Contact</a>
+  </nav>
+</header>
 
+<main id="top">
 
+  <section class="hero">
+    <div class="avatar" aria-hidden="true">MC</div>
+    <p class="eyebrow">Hello, I'm Mike</p>
+    <h1>WordPress Support Engineer who solves problems.</h1>
+    <p class="lead">From building WordPress sites to supporting customers and testing products, working with remote teams.</p>
+    <div class="cta">
+      <a class="btn primary" href="#certifications">Claude certifications</a>
+      <a class="btn" href="https://www.linkedin.com/in/mike-carcagente/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mcarcagente" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
 
-<div class="content">
-  
-  <div class="title m-b-md">
-     Hello! My name is Mike.
-  </div>
+  <section id="about">
+    <h2>About</h2>
+    <div class="card about">
+      <p>I started out as a web developer, building and maintaining WordPress sites. Over the years I moved into product support: helping customers, testing bugs and writing documentation, mostly with remote teams.</p>
+      <p>I've worked at LevelUp, ThriveThemes and SearchActions, and on the Mercury theme for Envato. I love solving problems and I'm always learning. This October I finished three Claude courses to keep up with new tools.</p>
+      <div class="stats">
+        <div><strong>8+ years</strong><span>in WordPress &amp; web</span></div>
+        <div><strong>3</strong><span>Claude certifications</span></div>
+        <div><strong>Remote</strong><span>team experience</span></div>
+      </div>
+    </div>
+  </section>
 
-  <div class="links">
-    <a href="https://www.linkedin.com/in/mike-carcagente/" target="_blank">LinkedIn</a>
-    <a href="https://www.facebook.com/m.carcagente/" target="_blank" >Facebook</a>
-    <a href="https://github.com/mcarcagente" target="_blank">Github</a>
-    <a href="https://dctx.ph/volunteer/mike-carcagente/" target="_blank">Volunteer</a>
-    <a href="images/MIKE-P-CARCAGENTE.docx" target="_blank">Resume</a>
-  </div>
-</div>
+  <section id="certifications">
+    <h2>Claude certifications</h2>
+    <p class="certs-intro">Three courses from Claude Academy by Anthropic, all issued October 2026.</p>
+    <div class="cert-grid">
+      <article class="cert">
+        <span class="badge">Certified</span>
+        <h3>Claude 101</h3>
+        <span class="meta">Claude Academy &middot; Anthropic &middot; Oct 2026</span>
+        <a class="verify" href="https://academy.claude.com/verify/2aef893aed36f20058e316f906f9492b" target="_blank" rel="noopener">Verify credential &rarr;</a>
+      </article>
+      <article class="cert">
+        <span class="badge">Certified</span>
+        <h3>Claude Code 101</h3>
+        <span class="meta">Claude Academy &middot; Anthropic &middot; Oct 2026</span>
+        <a class="verify" href="https://academy.claude.com/verify/c03e36fb45baaf563a2ec4a5a9fc67bb" target="_blank" rel="noopener">Verify credential &rarr;</a>
+      </article>
+      <article class="cert">
+        <span class="badge">Certified</span>
+        <h3>Introduction to Claude Cowork</h3>
+        <span class="meta">Claude Academy &middot; Anthropic &middot; Oct 2026</span>
+        <a class="verify" href="https://academy.claude.com/verify/d3043076e5e4d1a511f66c5aeee6a6b8" target="_blank" rel="noopener">Verify credential &rarr;</a>
+      </article>
+    </div>
+  </section>
 
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="date">Dec 2024 – Oct 2026</span>
+        <h3>WordPress Support Engineer <em>SearchActions &middot; Full-time &middot; Remote (United States)</em></h3>
+        <p>Remote WordPress customer and technical support.</p>
+      </li>
+      <li>
+        <span class="date">Aug 2023 – Aug 2026</span>
+        <h3>Senior WordPress Support Engineer <em>Mercury theme, Envato &middot; Freelance</em></h3>
+        <p>Product support for the Mercury theme on Envato.</p>
+      </li>
+      <li>
+        <span class="date">Jan 2021 – Oct 2024</span>
+        <h3>WordPress Technical Support Engineer <em>LevelUp &middot; Full-time</em></h3>
+        <p>Work the support inbox with timely replies, create feature requests, test bug reports locally and pass confirmed ones to developers with detailed steps, run pre-release QA, write tutorials and documentation, and write code snippets for one-off problems.</p>
+      </li>
+      <li>
+        <span class="date">Feb 2018 – Jan 2021</span>
+        <h3>Web Developer <em>Magellan Solutions &amp; 3D2GO</em></h3>
+        <p>Designed, coded and modified websites to client specifications; maintained WordPress sites; technical SEO, Google Analytics and webmaster tools; site security support, optimization, migrations, database management, AWS and LAMP server setup.</p>
+      </li>
+      <li>
+        <span class="date">6 months</span>
+        <h3>IT Helpdesk <em>Bridge Southeast Asia</em></h3>
+        <p>Central point of contact for questions and troubleshooting on company processes, products and services.</p>
+      </li>
+      <li>
+        <span class="date">2012 – 2017</span>
+        <h3>Internships <em>IT Helpdesk, Programming &amp; IT Staff</em></h3>
+        <p>Bestank Manufacturing Corporation (IT Helpdesk), Inteligente Publishing Inc. (IT Programmer) and Expressions Company (IT Staff).</p>
+      </li>
+    </ol>
+  </section>
 
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Support tools</h3>
+        <p>Intercom, HubSpot, HelpScout and ThemeForest for tickets; ClickUp, Monday.com and Slack for team work.</p>
+      </article>
+      <article class="card">
+        <h3>WordPress &amp; stores</h3>
+        <p>WordPress sites, themes and plugins, plus Shopify and WooCommerce online stores.</p>
+      </article>
+      <article class="card">
+        <h3>Web &amp; hosting</h3>
+        <p>Technical SEO, Google Analytics, AWS, LAMP servers, databases and site migrations.</p>
+      </article>
+    </div>
+    <ul class="tags" aria-label="Tools">
+      <li>WordPress</li><li>WooCommerce</li><li>Shopify</li><li>Intercom</li><li>HubSpot</li><li>HelpScout</li><li>ThemeForest</li><li>ClickUp</li><li>Monday.com</li><li>Slack</li><li>Claude</li><li>Claude Code</li><li>AWS</li><li>Technical SEO</li>
+    </ul>
+  </section>
 
+  <section id="education">
+    <h2>Education &amp; training</h2>
+    <div class="grid two">
+      <article class="card">
+        <h3>B.S. Information Technology</h3>
+        <p class="muted">Quezon City Polytechnic University &middot; 2013 – 2017</p>
+      </article>
+      <article class="card">
+        <h3>Programming Course</h3>
+        <p class="muted">1-year vocational course &middot; 2012 – 2013</p>
+      </article>
+      <article class="card">
+        <h3>Fundamentals of React Native</h3>
+        <p class="muted">November 2017</p>
+      </article>
+      <article class="card">
+        <h3>Basic Python Development</h3>
+        <p class="muted">Ground Gurus &middot; November 2017</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let's connect</h2>
+    <p>I'd love to bring technical skills and customer support to your team.</p>
+    <div class="cta center">
+      <a class="btn primary" href="mailto:mikecarcagente20@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/mike-carcagente/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mcarcagente" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.facebook.com/m.carcagente/" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://dctx.ph/volunteer/mike-carcagente/" target="_blank" rel="noopener">Volunteer</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; <span id="year">2026</span> Mike P. Carcagente</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
-
-
 </html>
