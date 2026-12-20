@@ -152,9 +152,48 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 @media (max-width: 640px) { .nav nav a:not(.pill) { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .cert, .card { transition: none; } }
 
+/* Page-wide grid lines */
+html, body { overflow-x: clip; }
+html {
+  background:
+    linear-gradient(rgba(129, 140, 248, 0.09) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(129, 140, 248, 0.09) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(700px 320px at 85% -60px, rgba(129, 140, 248, 0.26), transparent) no-repeat,
+    radial-gradient(600px 300px at 0% 120px, rgba(34, 211, 238, 0.14), transparent) no-repeat,
+    var(--bg);
+}
+
+body { background: none; }
+
+/* Scroll light wave */
+.wave {
+  --band: rgba(34, 211, 238, 0.6);
+  --off: 0%;
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity .6s ease;
+  background-image:
+    linear-gradient(var(--band) 1px, transparent 1px),
+    linear-gradient(90deg, var(--band) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 0 calc(var(--sy, 0) * -1px);
+  -webkit-mask-image: linear-gradient(115deg, transparent calc(var(--bp, 0%) - var(--off) - 20%), #000 calc(var(--bp, 0%) - var(--off)), transparent calc(var(--bp, 0%) - var(--off) + 20%));
+  mask-image: linear-gradient(115deg, transparent calc(var(--bp, 0%) - var(--off) - 20%), #000 calc(var(--bp, 0%) - var(--off)), transparent calc(var(--bp, 0%) - var(--off) + 20%));
+}
+.wave.w2 { --band: rgba(129, 140, 248, 0.6); --off: 32%; }
+body.scrolling .wave { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wave { display: none; } }
+
+/* Keep text readable while the light wave passes */
+:root { --surface: rgba(15, 19, 30, 0.88); --muted: #b3bbce; }
+main { text-shadow: 0 0 10px rgba(11, 14, 20, 0.95), 0 1px 2px rgba(11, 14, 20, 0.85); }
+.btn.primary, .nav .pill, .cert .badge, .assess .tick, .avatar { text-shadow: none; }
+.card, .cert, .assess, .btn, .tags li { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
 </style>
 </head>
 <body>
+<div class="wave" aria-hidden="true"></div>
+<div class="wave w2" aria-hidden="true"></div>
 
 <header class="nav">
   <a class="brand" href="#top">MC<span>.</span></a>
@@ -324,6 +363,22 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 </main>
 
 <footer>&copy; <span id="year">2026</span> Mike P. Carcagente</footer>
+<script>
+(function () {
+  var root = document.documentElement, timer;
+  function update() {
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.scrollY / max : 0;
+    root.style.setProperty('--sy', window.scrollY);
+    root.style.setProperty('--bp', (p * 150 - 20) + '%');
+    document.body.classList.add('scrolling');
+    clearTimeout(timer);
+    timer = setTimeout(function () { document.body.classList.remove('scrolling'); }, 700);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
