@@ -378,6 +378,23 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .nav nav a[aria-current="page"] { color: var(--text); }
 .nav nav a[aria-current="page"]:not(.pill) { box-shadow: 0 2px 0 var(--accent-2); }
 
+.site-footer { text-align: left; padding: 52px clamp(18px, 5vw, 56px) 34px; }
+.footer-cols { max-width: 1020px; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+.footer-brand p { margin: 8px 0 0; max-width: 34ch; }
+.site-footer h3 { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text); margin: 0 0 12px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 8px; }
+.site-footer a:hover { color: var(--text); }
+.footer-note, .footer-copy { max-width: 1020px; margin: 26px auto 0; font-size: .82rem; }
+.footer-note { padding-top: 22px; border-top: 1px solid var(--border); }
+.footer-copy { margin-top: 10px; }
+@media (max-width: 860px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .footer-cols { grid-template-columns: 1fr; } }
+
 </style>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
