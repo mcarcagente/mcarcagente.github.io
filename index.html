@@ -462,6 +462,12 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
 }
+
+/* Touch screens: show the ripples and the card glow without a mouse */
+@media (hover: none) and (pointer: coarse) {
+  #ripples { z-index: 5; }
+  .card.in-focus, .cert.in-focus { border-color: var(--accent); box-shadow: var(--glow); }
+}
 </style>
 </head>
 <body>
@@ -771,10 +777,20 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     if (ripples.length) requestAnimationFrame(draw); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
   addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
     var now = performance.now(), dx = e.clientX - lastX, dy = e.clientY - lastY;
     if (now - lastT > 90 && dx * dx + dy * dy > 700) { lastX = e.clientX; lastY = e.clientY; lastT = now; add(e.clientX, e.clientY, false); }
   }, { passive: true });
-  addEventListener('pointerdown', function (e) { add(e.clientX, e.clientY, true); }, { passive: true });
+  // Keep the Experience and Wise sections free of ripples on touch, as they are on desktop
+  function quiet(el) { return el && el.closest && el.closest('#experience, #payments, .nav'); }
+  addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && quiet(e.target)) return; add(e.clientX, e.clientY, true); }, { passive: true });
+  // Browsers stop sending pointermove once a swipe scrolls the page, so follow the finger with touchmove
+  addEventListener('touchmove', function (e) {
+    var t = e.touches[0], now = performance.now(), dx = t.clientX - lastX, dy = t.clientY - lastY;
+    if (now - lastT < 90 || dx * dx + dy * dy < 700) return;
+    if (quiet(document.elementFromPoint(t.clientX, t.clientY))) return;
+    lastX = t.clientX; lastY = t.clientY; lastT = now; add(t.clientX, t.clientY, false);
+  }, { passive: true });
 })();
 </script>
 <script>
@@ -812,6 +828,16 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 (function () {
   var bar = document.getElementById('promo-bar'), x = bar && bar.querySelector('.promo-close');
   if (x) x.addEventListener('click', function () { bar.hidden = true; });
+})();
+</script>
+<script>
+// Touch screens: glow each card as it passes the middle of the screen (the hover effect on desktop)
+(function () {
+  if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('in-focus', en.isIntersecting); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('.grid .card, .cert').forEach(function (c) { io.observe(c); });
 })();
 </script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
