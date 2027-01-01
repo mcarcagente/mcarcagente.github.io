@@ -452,6 +452,16 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) { .footer-cols { grid-template-columns: 1fr; } }
 
 
+
+/* No grid, wave or ripples behind the Wise section */
+#payments { position: relative; }
+#payments::before {
+  content: ''; position: absolute; z-index: -1;
+  top: -10px; bottom: -50px; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: var(--bg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 50px, #000 calc(100% - 50px), transparent);
+}
 </style>
 </head>
 <body>
@@ -675,9 +685,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <div class="cta center">
       <a class="btn primary" href="mailto:mikecarcagente20@gmail.com">Email me</a>
       <a class="btn" href="https://www.linkedin.com/in/mike-carcagente/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/mcarcagente" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.facebook.com/m.carcagente/" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn" href="https://dctx.ph/volunteer/mike-carcagente/" target="_blank" rel="noopener">Volunteer</a>
     </div>
   </section>
 
@@ -708,7 +716,6 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <h3>Connect</h3>
       <ul>
         <li><a href="https://www.linkedin.com/in/mike-carcagente/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/mcarcagente" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.facebook.com/m.carcagente/" target="_blank" rel="noopener">Facebook</a></li>
       </ul>
     </div>
