@@ -468,6 +468,27 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   #ripples { z-index: 5; }
   .card.in-focus, .cert.in-focus { border-color: var(--accent); box-shadow: var(--glow); }
 }
+
+/* Hero character: waves on load, and again on hover or tap */
+.hi-avatar { text-shadow: none; width: 190px; margin: 0 auto 16px; }
+.hi-avatar svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 20px rgba(129, 140, 248, 0.45)); }
+.hi-arm { transform-origin: 160px 134px; animation: hi-wave 1.1s ease-in-out .5s 3; }
+.hi-avatar:hover .hi-arm { animation: hi-wave-again 1.1s ease-in-out 3; }
+@keyframes hi-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(14deg); } 70% { transform: rotate(-12deg); } }
+@keyframes hi-wave-again { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(14deg); } 70% { transform: rotate(-12deg); } }
+@media (max-width: 640px) { .hi-avatar { width: 164px; } }
+@media (prefers-reduced-motion: reduce) { .hi-arm, .hi-avatar:hover .hi-arm { animation: none; } }
+
+/* Hero typing animation (the text itself stays in the HTML) */
+.ty, .ty-word { text-shadow: none; }
+.ty { opacity: 0; }
+.ty.on { opacity: 1; }
+.ty-word { opacity: 0; transition: opacity .45s ease; }
+.ty-word.on { opacity: 1; }
+.ty-cur { position: relative; }
+.ty-cur::after { content: ''; position: absolute; left: calc(100% + 3px); top: 8%; width: max(2px, .07em); height: 86%; border-radius: 2px; background: linear-gradient(var(--accent), var(--accent-2)); box-shadow: 0 0 10px rgba(34, 211, 238, .7); }
+.ty-rest::after { animation: ty-blink .7s steps(1) infinite; }
+@keyframes ty-blink { 50% { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -499,7 +520,35 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <main id="top">
 
   <section class="hero">
-    <div class="avatar" aria-hidden="true">MC</div>
+    <div class="hi-avatar">
+      <svg viewBox="0 28 200 152" role="img" aria-label="Cartoon of Mike waving">
+        <defs>
+          <linearGradient id="hi-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+          <clipPath id="hi-clip"><circle cx="100" cy="104" r="70"/></clipPath>
+        </defs>
+        <circle class="hi-disc" cx="100" cy="104" r="70" fill="url(#hi-bg)"/>
+        <g clip-path="url(#hi-clip)">
+          <path d="M42 180v-14c0-20 16-31 36-33h44c20 2 36 13 36 33v14z" fill="#2f3a63"/>
+          <path d="M88 116h24v18c0 7-5 12-12 12s-12-5-12-12z" fill="#d99a6c"/>
+          <path d="M84 132c3 11 9 17 16 17s13-6 16-17" fill="none" stroke="#47558a" stroke-width="4" stroke-linecap="round"/>
+          <text x="100" y="167" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#22d3ee">MC</text>
+        </g>
+        <circle cx="71" cy="94" r="6.5" fill="#e0a477"/><circle cx="129" cy="94" r="6.5" fill="#e0a477"/>
+        <path d="M72 84c0-20 11-31 28-31s28 11 28 31v10c0 19-13 32-28 32S72 113 72 94z" fill="#edb587"/>
+        <path d="M69 88c-3-27 9-43 32-43 21 0 33 14 30 42-3-2-5-7-6-13-13 2-31 0-41-8-4 5-8 13-10 22z" fill="#1c1a24"/>
+        <path d="M82 84q6-4 11-1M107 83q6-3 11 1" fill="none" stroke="#1c1a24" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="88" cy="93" r="3.2" fill="#1c1a24"/><circle cx="112" cy="93" r="3.2" fill="#1c1a24"/>
+        <path d="M100 95q3 6-1 8" fill="none" stroke="#c98a5c" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M88 108q12 3 24 0-2 11-12 11t-12-11z" fill="#fff" stroke="#9c4f3c" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M140 152L160 134" stroke="#2f3a63" stroke-width="21" stroke-linecap="round"/>
+        <g class="hi-arm">
+          <path d="M160 134L166 104" stroke="#2f3a63" stroke-width="19" stroke-linecap="round"/>
+          <path d="M167 98L168 88" stroke="#edb587" stroke-width="12" stroke-linecap="round"/>
+          <g stroke="#edb587" stroke-linecap="round" stroke-width="6.4"><path d="M162 76L158 61M168 74L167 56M174 75L176 59M179 79L184 66M160 84L151 76"/></g>
+          <rect x="158" y="71" width="23" height="21" rx="9" fill="#edb587"/>
+        </g>
+      </svg>
+    </div>
     <p class="eyebrow">Hello, I'm Mike</p>
     <h1>WordPress Support Engineer<br>who solves problems.</h1>
     <p class="lead">From building WordPress sites to supporting customers and testing products, working with remote teams.</p>
@@ -509,6 +558,47 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <a class="btn" href="https://github.com/mcarcagente" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
+<script>
+// Types the hero heading, then fades in the intro. The original text is put back at the end,
+// and nothing is hidden if JavaScript is off or the visitor prefers reduced motion.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero');
+  var typed = [hero.querySelector('.eyebrow'), hero.querySelector('h1')], lead = hero.querySelector('.lead');
+  var saved = typed.concat(lead).map(function (el) { return [el, el.innerHTML]; });
+  function split(el, re, cls) {
+    var out = [];
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var f = document.createDocumentFragment();
+      (n.nodeValue.match(re) || []).forEach(function (part) {
+        var sp = document.createElement('span'); sp.className = cls; sp.textContent = part;
+        f.appendChild(sp); out.push(sp);
+      });
+      el.replaceChild(f, n);
+    });
+    return out;
+  }
+  var lines = typed.map(function (el) { return split(el, /[\s\S]/g, 'ty'); });
+  var words = split(lead, /\S+\s*/g, 'ty-word');
+  var line = 0, i = 0, cur = null;
+  function type() {
+    var c = lines[line][i++];
+    if (cur) cur.classList.remove('ty-cur');
+    c.classList.add('on', 'ty-cur'); cur = c;
+    var wait = (line ? 30 : 42) + Math.random() * 18;
+    if (c.textContent === ',') wait += 140;
+    if (i === lines[line].length) { line++; i = 0; wait = 260; }
+    if (line < lines.length) setTimeout(type, wait);
+    else { cur.classList.add('ty-rest'); fade(0); }
+  }
+  function fade(n) {
+    if (n < words.length) { words[n].classList.add('on'); setTimeout(function () { fade(n + 1); }, 45); }
+    else setTimeout(function () { saved.forEach(function (x) { x[0].innerHTML = x[1]; }); }, 1400);
+  }
+  setTimeout(type, 250);
+})();
+</script>
 
   <section id="about">
     <h2>About</h2>
